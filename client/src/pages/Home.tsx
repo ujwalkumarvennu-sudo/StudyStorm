@@ -44,6 +44,7 @@ export default function Home() {
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="bg-study-gray p-8 rounded-xl text-center hover:bg-opacity-80 transition-all transform hover:scale-105 animate-slideUp">
+            <Link href="/MindMapping" data-testid="Mind Mapping Page"></Link>
             <GitBranch className="text-study-yellow text-4xl mb-4 mx-auto" />
             <h3 className="text-xl font-semibold mb-4" data-testid="text-feature-mindmap-title">
               Mind Mapping

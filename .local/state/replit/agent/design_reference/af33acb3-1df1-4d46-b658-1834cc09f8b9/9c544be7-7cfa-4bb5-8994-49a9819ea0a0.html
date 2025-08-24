@@ -1,0 +1,1153 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Storm - Your Ultimate Exam Preparation Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'study-yellow': '#FFD700',
+                        'study-dark': '#121212',
+                        'study-gray': '#333333',
+                        'study-muted': '#666666',
+                    },
+                    animation: {
+                        'flip': 'flip 0.6s ease-in-out',
+                        'fadeIn': 'fadeIn 0.5s ease-in-out',
+                        'slideUp': 'slideUp 0.4s ease-out',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        @keyframes flip {
+            0% { transform: rotateY(0); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip.flipped .card-flip-inner {
+            transform: rotateY(180deg);
+        }
+        .card-flip-front, .card-flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .card-flip-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-study-dark text-white font-poppins">
+    <!-- @COMPONENT: NavigationHeader -->
+    <nav class="bg-study-gray border-b border-study-muted sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bolt text-study-yellow text-2xl"></i>
+                    <span class="text-xl font-bold">Study Storm</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="nav-link text-white hover:text-study-yellow transition-colors">Home</a>
+                    <a href="#mindmap" class="nav-link text-white hover:text-study-yellow transition-colors">Mind Maps</a>
+                    <a href="#flashcards" class="nav-link text-white hover:text-study-yellow transition-colors">Flashcards</a>
+                    <a href="#notes" class="nav-link text-white hover:text-study-yellow transition-colors">Quick Notes</a>
+                    <a href="#quizzes" class="nav-link text-white hover:text-study-yellow transition-colors">Quizzes</a>
+                    <a href="#about" class="nav-link text-white hover:text-study-yellow transition-colors">About</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:block text-white hover:text-study-yellow transition-colors" onclick="showLoginModal()">Login</button>
+                    <button class="bg-study-yellow text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition-all transform hover:scale-105" onclick="showSignupModal()">Get Started</button>
+                    <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-study-muted pt-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#home" class="text-white hover:text-study-yellow transition-colors">Home</a>
+                    <a href="#mindmap" class="text-white hover:text-study-yellow transition-colors">Mind Maps</a>
+                    <a href="#flashcards" class="text-white hover:text-study-yellow transition-colors">Flashcards</a>
+                    <a href="#notes" class="text-white hover:text-study-yellow transition-colors">Quick Notes</a>
+                    <a href="#quizzes" class="text-white hover:text-study-yellow transition-colors">Quizzes</a>
+                    <a href="#about" class="text-white hover:text-study-yellow transition-colors">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <!-- @COMPONENT: HomePage -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="container mx-auto px-4 py-20 text-center">
+            <div class="animate-fadeIn">
+                <i class="fas fa-bolt text-study-yellow text-6xl mb-6"></i>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">Study Storm</h1>
+                <p class="text-xl md:text-2xl text-study-muted mb-8">Your Ultimate Exam Preparation Companion</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                    <button class="bg-study-yellow text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-400 transition-all transform hover:scale-105" onclick="showSignupModal()">
+                        Get Started Free
+                    </button>
+                    <button class="border-2 border-study-yellow text-study-yellow px-8 py-4 rounded-lg font-semibold text-lg hover:bg-study-yellow hover:text-black transition-all transform hover:scale-105" onclick="scrollToFeatures()">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Overview -->
+        <div id="features" class="container mx-auto px-4 py-20">
+            <h2 class="text-4xl font-bold text-center mb-16">Powerful Study Tools</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-study-gray p-8 rounded-xl text-center hover:bg-opacity-80 transition-all transform hover:scale-105 animate-slideUp">
+                    <i class="fas fa-project-diagram text-study-yellow text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Mind Mapping</h3>
+                    <p class="text-study-muted">Create visual connections between concepts with our intuitive mind mapping tool.</p>
+                </div>
+                <div class="bg-study-gray p-8 rounded-xl text-center hover:bg-opacity-80 transition-all transform hover:scale-105 animate-slideUp" style="animation-delay: 0.1s;">
+                    <i class="fas fa-clone text-study-yellow text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Flashcards</h3>
+                    <p class="text-study-muted">Master any subject with smart flashcards that adapt to your learning pace.</p>
+                </div>
+                <div class="bg-study-gray p-8 rounded-xl text-center hover:bg-opacity-80 transition-all transform hover:scale-105 animate-slideUp" style="animation-delay: 0.2s;">
+                    <i class="fas fa-sticky-note text-study-yellow text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Quick Notes</h3>
+                    <p class="text-study-muted">Capture and organize your thoughts with our beautiful note-taking system.</p>
+                </div>
+                <div class="bg-study-gray p-8 rounded-xl text-center hover:bg-opacity-80 transition-all transform hover:scale-105 animate-slideUp" style="animation-delay: 0.3s;">
+                    <i class="fas fa-question-circle text-study-yellow text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Quizzes</h3>
+                    <p class="text-study-muted">Test your knowledge with customizable quizzes and track your progress.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Preview -->
+        <div class="bg-study-gray py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-8">Built by Students, for Students</h2>
+                <p class="text-xl text-study-muted mb-8 max-w-2xl mx-auto">We understand the challenges of modern education. Study Storm was created to help students like you succeed with tools designed around how you actually learn.</p>
+                <button class="bg-study-yellow text-black px-8 py-4 rounded-lg font-semibold hover:bg-yellow-400 transition-all transform hover:scale-105" onclick="showPage('about')">
+                    Learn Our Story
+                </button>
+            </div>
+        </div>
+
+        <!-- CTA Strip -->
+        <div class="bg-study-yellow text-black py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-4">Ready to Transform Your Study Experience?</h2>
+                <p class="text-lg mb-8">Join thousands of students who are already studying smarter, not harder.</p>
+                <button class="bg-black text-study-yellow px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-all transform hover:scale-105" onclick="showSignupModal()">
+                    Start Your Journey Today
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HomePage -->
+
+    <!-- @COMPONENT: MindMappingPage -->
+    <section id="mindmap" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-8">
+                <h1 class="text-3xl font-bold">Mind Maps</h1>
+                <button class="bg-study-yellow text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition-all">
+                    <i class="fas fa-plus mr-2"></i>New Map
+                </button>
+            </div>
+            
+            <!-- Toolbar -->
+            <div class="bg-study-gray rounded-lg p-4 mb-6">
+                <div class="flex flex-wrap gap-4 items-center">
+                    <button class="bg-study-yellow text-black px-4 py-2 rounded-lg hover:bg-yellow-400 transition-all">
+                        <i class="fas fa-plus mr-2"></i>Add Node
+                    </button>
+                    <button class="bg-study-gray border border-study-muted text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">
+                        <i class="fas fa-link mr-2"></i>Connect
+                    </button>
+                    <button class="bg-study-gray border border-study-muted text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">
+                        <i class="fas fa-search-plus mr-2"></i>Zoom In
+                    </button>
+                    <button class="bg-study-gray border border-study-muted text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">
+                        <i class="fas fa-search-minus mr-2"></i>Zoom Out
+                    </button>
+                    <button class="bg-study-gray border border-study-muted text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">
+                        <i class="fas fa-download mr-2"></i>Export
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-4 gap-6">
+                <!-- Canvas Area -->
+                <div class="lg:col-span-3">
+                    <div class="bg-study-gray rounded-lg h-96 lg:h-[600px] relative border-2 border-dashed border-study-muted flex items-center justify-center">
+                        <!-- @FUNCTIONALITY: This canvas should implement draggable mind map nodes using libraries like React Flow or D3.js -->
+                        <div class="text-center">
+                            <i class="fas fa-project-diagram text-study-yellow text-6xl mb-4"></i>
+                            <p class="text-xl text-study-muted">Click "Add Node" to start creating your mind map</p>
+                            <p class="text-study-muted mt-2">Drag nodes to connect ideas and concepts</p>
+                        </div>
+                        
+                        <!-- Sample Nodes for Demo -->
+                        <div class="absolute top-20 left-20 bg-study-yellow text-black px-4 py-2 rounded-lg font-semibold cursor-move">
+                            Main Topic
+                        </div>
+                        <div class="absolute top-32 left-64 bg-blue-500 text-white px-4 py-2 rounded-lg cursor-move">
+                            Subtopic 1
+                        </div>
+                        <div class="absolute bottom-32 left-32 bg-green-500 text-white px-4 py-2 rounded-lg cursor-move">
+                            Subtopic 2
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Maps List -->
+                <div class="lg:col-span-1">
+                    <h3 class="text-xl font-semibold mb-4">Saved Maps</h3>
+                    <div class="space-y-3">
+                        <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer" data-mock="true">
+                            <h4 class="font-semibold text-study-yellow">Biology Chapter 5</h4>
+                            <p class="text-sm text-study-muted">Cell Structure</p>
+                            <p class="text-xs text-study-muted mt-2">Modified 2 days ago</p>
+                        </div>
+                        <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer" data-mock="true">
+                            <h4 class="font-semibold text-study-yellow">History Timeline</h4>
+                            <p class="text-sm text-study-muted">World War II</p>
+                            <p class="text-xs text-study-muted mt-2">Modified 1 week ago</p>
+                        </div>
+                        <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer" data-mock="true">
+                            <h4 class="font-semibold text-study-yellow">Math Concepts</h4>
+                            <p class="text-sm text-study-muted">Calculus Basics</p>
+                            <p class="text-xs text-study-muted mt-2">Modified 2 weeks ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: MindMappingPage -->
+
+    <!-- @COMPONENT: FlashcardsPage -->
+    <section id="flashcards" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-8">
+                <h1 class="text-3xl font-bold">Flashcards</h1>
+                <button class="bg-study-yellow text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition-all" onclick="showCreateFlashcardModal()">
+                    <i class="fas fa-plus mr-2"></i>Create Set
+                </button>
+            </div>
+
+            <!-- Topic Selector -->
+            <div class="mb-8">
+                <div class="flex flex-wrap gap-3">
+                    <button class="bg-study-yellow text-black px-4 py-2 rounded-lg font-semibold">All Topics</button>
+                    <button class="bg-study-gray text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">Biology</button>
+                    <button class="bg-study-gray text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">History</button>
+                    <button class="bg-study-gray text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">Mathematics</button>
+                    <button class="bg-study-gray text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">Chemistry</button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Flashcard Display -->
+                <div class="lg:col-span-2">
+                    <div class="card-flip h-80 mb-6" onclick="flipCard()">
+                        <div class="card-flip-inner">
+                            <div class="card-flip-front bg-study-gray border-2 border-study-yellow">
+                                <div class="text-center">
+                                    <h3 class="text-xl font-semibold mb-4">Question</h3>
+                                    <p class="text-lg" data-mock="true">What is the powerhouse of the cell?</p>
+                                </div>
+                            </div>
+                            <div class="card-flip-back bg-study-yellow text-black">
+                                <div class="text-center">
+                                    <h3 class="text-xl font-semibold mb-4">Answer</h3>
+                                    <p class="text-lg" data-mock="true">Mitochondria</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracker -->
+                    <div class="bg-study-gray p-6 rounded-lg mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Progress</h3>
+                            <span class="text-study-yellow font-semibold" data-bind="progress.current">7/20</span>
+                        </div>
+                        <div class="w-full bg-study-muted rounded-full h-2 mb-4">
+                            <div class="bg-study-yellow h-2 rounded-full" style="width: 35%"></div>
+                        </div>
+                        <div class="flex justify-between text-sm text-study-muted">
+                            <span>Easy: <span class="text-green-400" data-bind="progress.easy">3</span></span>
+                            <span>Medium: <span class="text-yellow-400" data-bind="progress.medium">2</span></span>
+                            <span>Hard: <span class="text-red-400" data-bind="progress.hard">2</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="flex justify-between items-center">
+                        <button class="bg-study-gray border border-study-muted text-white px-6 py-3 rounded-lg hover:bg-study-muted transition-all">
+                            <i class="fas fa-arrow-left mr-2"></i>Previous
+                        </button>
+                        <div class="flex gap-3">
+                            <button class="bg-red-500 text-white px-4 py-3 rounded-lg hover:bg-red-600 transition-all" title="Hard">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="bg-yellow-500 text-black px-4 py-3 rounded-lg hover:bg-yellow-600 transition-all" title="Medium">
+                                <i class="fas fa-circle"></i>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-3 rounded-lg hover:bg-green-600 transition-all" title="Easy">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                        <button class="bg-study-yellow text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-all">
+                            Next<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Flashcard Sets -->
+                <div class="lg:col-span-1">
+                    <h3 class="text-xl font-semibold mb-4">Your Sets</h3>
+                    <div class="space-y-4">
+                        <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer border-l-4 border-study-yellow" data-mock="true">
+                            <h4 class="font-semibold">Biology Basics</h4>
+                            <p class="text-sm text-study-muted">25 cards</p>
+                            <div class="flex items-center mt-2">
+                                <div class="w-full bg-study-muted rounded-full h-1">
+                                    <div class="bg-study-yellow h-1 rounded-full" style="width: 60%"></div>
+                                </div>
+                                <span class="text-xs text-study-muted ml-2">60%</span>
+                            </div>
+                        </div>
+                        <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer" data-mock="true">
+                            <h4 class="font-semibold">History Dates</h4>
+                            <p class="text-sm text-study-muted">15 cards</p>
+                            <div class="flex items-center mt-2">
+                                <div class="w-full bg-study-muted rounded-full h-1">
+                                    <div class="bg-study-yellow h-1 rounded-full" style="width: 30%"></div>
+                                </div>
+                                <span class="text-xs text-study-muted ml-2">30%</span>
+                            </div>
+                        </div>
+                        <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer" data-mock="true">
+                            <h4 class="font-semibold">Math Formulas</h4>
+                            <p class="text-sm text-study-muted">30 cards</p>
+                            <div class="flex items-center mt-2">
+                                <div class="w-full bg-study-muted rounded-full h-1">
+                                    <div class="bg-study-yellow h-1 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <span class="text-xs text-study-muted ml-2">80%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FlashcardsPage -->
+
+    <!-- @COMPONENT: QuickNotesPage -->
+    <section id="notes" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-8">
+                <h1 class="text-3xl font-bold">Quick Notes</h1>
+                <div class="flex gap-3">
+                    <button class="bg-study-gray border border-study-muted text-white px-4 py-2 rounded-lg hover:bg-study-muted transition-all">
+                        <i class="fas fa-download mr-2"></i>Export
+                    </button>
+                    <button class="bg-study-yellow text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition-all" onclick="createNewNote()">
+                        <i class="fas fa-plus mr-2"></i>New Note
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="mb-6">
+                <div class="flex flex-wrap gap-3 items-center">
+                    <span class="text-study-muted">Filter:</span>
+                    <button class="bg-study-yellow text-black px-3 py-1 rounded-lg text-sm font-semibold">All</button>
+                    <button class="bg-study-gray text-white px-3 py-1 rounded-lg text-sm hover:bg-study-muted transition-all">Pinned</button>
+                    <button class="bg-red-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-red-600 transition-all">Red</button>
+                    <button class="bg-blue-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-600 transition-all">Blue</button>
+                    <button class="bg-green-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-green-600 transition-all">Green</button>
+                    <button class="bg-purple-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-purple-600 transition-all">Purple</button>
+                </div>
+            </div>
+
+            <!-- Notes Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- @MAP: notes.map(note => ( -->
+                
+                <!-- Add New Note Card -->
+                <div class="bg-study-gray border-2 border-dashed border-study-muted rounded-lg p-6 h-48 flex items-center justify-center hover:border-study-yellow transition-all cursor-pointer" onclick="createNewNote()">
+                    <div class="text-center">
+                        <i class="fas fa-plus text-study-yellow text-3xl mb-2"></i>
+                        <p class="text-study-muted">Add Note</p>
+                    </div>
+                </div>
+
+                <!-- Sample Note 1 -->
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 rounded-lg p-4 h-48 relative group hover:shadow-lg transition-all" data-mock="true">
+                    <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+                        <button class="text-gray-600 hover:text-yellow-600" title="Pin">
+                            <i class="fas fa-thumbtack text-sm"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-red-600" title="Delete">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Physics Formulas</h3>
+                    <p class="text-gray-700 text-sm">F = ma, E = mc², v = u + at, s = ut + ½at²</p>
+                    <div class="absolute bottom-2 left-4 text-xs text-gray-500">
+                        <i class="fas fa-clock mr-1"></i>2 hours ago
+                    </div>
+                </div>
+
+                <!-- Sample Note 2 -->
+                <div class="bg-blue-100 border-l-4 border-blue-500 rounded-lg p-4 h-48 relative group hover:shadow-lg transition-all" data-mock="true">
+                    <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+                        <button class="text-gray-600 hover:text-blue-600" title="Pin">
+                            <i class="fas fa-thumbtack text-sm"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-red-600" title="Delete">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="absolute top-2 left-2">
+                        <i class="fas fa-thumbtack text-blue-500 text-sm"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2 mt-4">Study Schedule</h3>
+                    <p class="text-gray-700 text-sm">Monday: Math (2hrs)<br/>Tuesday: Biology (1.5hrs)<br/>Wednesday: History (1hr)</p>
+                    <div class="absolute bottom-2 left-4 text-xs text-gray-500">
+                        <i class="fas fa-clock mr-1"></i>1 day ago
+                    </div>
+                </div>
+
+                <!-- Sample Note 3 -->
+                <div class="bg-green-100 border-l-4 border-green-500 rounded-lg p-4 h-48 relative group hover:shadow-lg transition-all" data-mock="true">
+                    <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+                        <button class="text-gray-600 hover:text-green-600" title="Pin">
+                            <i class="fas fa-thumbtack text-sm"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-red-600" title="Delete">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Biology Notes</h3>
+                    <p class="text-gray-700 text-sm">Mitochondria - powerhouse of cell<br/>Chloroplasts - photosynthesis<br/>Nucleus - control center</p>
+                    <div class="absolute bottom-2 left-4 text-xs text-gray-500">
+                        <i class="fas fa-clock mr-1"></i>3 days ago
+                    </div>
+                </div>
+
+                <!-- Sample Note 4 -->
+                <div class="bg-purple-100 border-l-4 border-purple-500 rounded-lg p-4 h-48 relative group hover:shadow-lg transition-all" data-mock="true">
+                    <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+                        <button class="text-gray-600 hover:text-purple-600" title="Pin">
+                            <i class="fas fa-thumbtack text-sm"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-red-600" title="Delete">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Exam Reminders</h3>
+                    <p class="text-gray-700 text-sm">Math exam: Friday 2pm<br/>Biology quiz: Next Monday<br/>History project due: Next Wednesday</p>
+                    <div class="absolute bottom-2 left-4 text-xs text-gray-500">
+                        <i class="fas fa-clock mr-1"></i>1 week ago
+                    </div>
+                </div>
+
+                <!-- Sample Note 5 -->
+                <div class="bg-red-100 border-l-4 border-red-500 rounded-lg p-4 h-48 relative group hover:shadow-lg transition-all" data-mock="true">
+                    <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+                        <button class="text-gray-600 hover:text-red-600" title="Pin">
+                            <i class="fas fa-thumbtack text-sm"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-red-600" title="Delete">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Important Dates</h3>
+                    <p class="text-gray-700 text-sm">Finals week: Dec 15-22<br/>Spring break: Mar 1-8<br/>Graduation: May 15</p>
+                    <div class="absolute bottom-2 left-4 text-xs text-gray-500">
+                        <i class="fas fa-clock mr-1"></i>2 weeks ago
+                    </div>
+                </div>
+
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: QuickNotesPage -->
+
+    <!-- @COMPONENT: QuizzesPage -->
+    <section id="quizzes" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-8">
+                <h1 class="text-3xl font-bold">Quizzes</h1>
+                <button class="bg-study-yellow text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition-all">
+                    <i class="fas fa-plus mr-2"></i>Create Quiz
+                </button>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Quiz Interface -->
+                <div class="lg:col-span-2">
+                    <!-- Progress Bar -->
+                    <div class="bg-study-gray p-6 rounded-lg mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Biology Quiz #1</h3>
+                            <span class="text-study-yellow font-semibold" data-bind="quiz.progress">5/10</span>
+                        </div>
+                        <div class="w-full bg-study-muted rounded-full h-2 mb-2">
+                            <div class="bg-study-yellow h-2 rounded-full transition-all duration-300" style="width: 50%"></div>
+                        </div>
+                        <div class="flex justify-between text-sm text-study-muted">
+                            <span>Time remaining: <span class="text-study-yellow" data-bind="quiz.timeRemaining">08:45</span></span>
+                            <span>Score: <span class="text-green-400" data-bind="quiz.score">80%</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="bg-study-gray p-8 rounded-lg mb-6">
+                        <div class="mb-6">
+                            <span class="bg-study-yellow text-black px-3 py-1 rounded-full text-sm font-semibold">Multiple Choice</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-6" data-mock="true">Which organelle is responsible for cellular respiration?</h2>
+                        
+                        <div class="space-y-4">
+                            <label class="flex items-center p-4 bg-study-dark rounded-lg border border-study-muted hover:border-study-yellow transition-all cursor-pointer">
+                                <input type="radio" name="question" value="a" class="mr-4 text-study-yellow">
+                                <span data-mock="true">Nucleus</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-study-dark rounded-lg border border-study-muted hover:border-study-yellow transition-all cursor-pointer">
+                                <input type="radio" name="question" value="b" class="mr-4 text-study-yellow">
+                                <span data-mock="true">Mitochondria</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-study-dark rounded-lg border border-study-muted hover:border-study-yellow transition-all cursor-pointer">
+                                <input type="radio" name="question" value="c" class="mr-4 text-study-yellow">
+                                <span data-mock="true">Chloroplast</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-study-dark rounded-lg border border-study-muted hover:border-study-yellow transition-all cursor-pointer">
+                                <input type="radio" name="question" value="d" class="mr-4 text-study-yellow">
+                                <span data-mock="true">Ribosome</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="flex justify-between items-center">
+                        <button class="bg-study-gray border border-study-muted text-white px-6 py-3 rounded-lg hover:bg-study-muted transition-all">
+                            <i class="fas fa-arrow-left mr-2"></i>Previous
+                        </button>
+                        <div class="flex gap-3">
+                            <button class="bg-study-gray border border-study-muted text-white px-4 py-3 rounded-lg hover:bg-study-muted transition-all">
+                                <i class="fas fa-flag mr-2"></i>Flag
+                            </button>
+                            <button class="bg-study-gray border border-study-muted text-white px-4 py-3 rounded-lg hover:bg-study-muted transition-all">
+                                <i class="fas fa-eye-slash mr-2"></i>Skip
+                            </button>
+                        </div>
+                        <button class="bg-study-yellow text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-all">
+                            Next<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Question Navigator -->
+                    <div class="bg-study-gray p-6 rounded-lg mb-6">
+                        <h3 class="text-lg font-semibold mb-4">Questions</h3>
+                        <div class="grid grid-cols-5 gap-2">
+                            <!-- @MAP: questions.map((question, index) => ( -->
+                            <button class="w-10 h-10 rounded-lg bg-study-yellow text-black font-semibold hover:bg-yellow-400 transition-all" data-bind="currentQuestion === 1">1</button>
+                            <button class="w-10 h-10 rounded-lg bg-green-500 text-white font-semibold hover:bg-green-600 transition-all">2</button>
+                            <button class="w-10 h-10 rounded-lg bg-green-500 text-white font-semibold hover:bg-green-600 transition-all">3</button>
+                            <button class="w-10 h-10 rounded-lg bg-green-500 text-white font-semibold hover:bg-green-600 transition-all">4</button>
+                            <button class="w-10 h-10 rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600 transition-all">5</button>
+                            <button class="w-10 h-10 rounded-lg bg-study-muted text-white font-semibold hover:bg-study-yellow hover:text-black transition-all">6</button>
+                            <button class="w-10 h-10 rounded-lg bg-study-muted text-white font-semibold hover:bg-study-yellow hover:text-black transition-all">7</button>
+                            <button class="w-10 h-10 rounded-lg bg-study-muted text-white font-semibold hover:bg-study-yellow hover:text-black transition-all">8</button>
+                            <button class="w-10 h-10 rounded-lg bg-study-muted text-white font-semibold hover:bg-study-yellow hover:text-black transition-all">9</button>
+                            <button class="w-10 h-10 rounded-lg bg-study-muted text-white font-semibold hover:bg-study-yellow hover:text-black transition-all">10</button>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        <div class="mt-4 text-sm">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-4 h-4 bg-green-500 rounded"></div>
+                                <span>Answered</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-4 h-4 bg-study-yellow rounded"></div>
+                                <span>Current</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-4 h-4 bg-red-500 rounded"></div>
+                                <span>Flagged</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-study-muted rounded"></div>
+                                <span>Not answered</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Quizzes -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Available Quizzes</h3>
+                        <div class="space-y-3">
+                            <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer border-l-4 border-study-yellow" data-mock="true">
+                                <h4 class="font-semibold">Biology Quiz #1</h4>
+                                <p class="text-sm text-study-muted">10 questions • 15 min</p>
+                                <p class="text-xs text-green-400 mt-1">In Progress</p>
+                            </div>
+                            <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer" data-mock="true">
+                                <h4 class="font-semibold">History Quiz #2</h4>
+                                <p class="text-sm text-study-muted">15 questions • 20 min</p>
+                                <p class="text-xs text-study-muted mt-1">Not started</p>
+                            </div>
+                            <div class="bg-study-gray p-4 rounded-lg hover:bg-opacity-80 transition-all cursor-pointer" data-mock="true">
+                                <h4 class="font-semibold">Math Practice</h4>
+                                <p class="text-sm text-study-muted">8 questions • 12 min</p>
+                                <p class="text-xs text-blue-400 mt-1">Completed: 85%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: QuizzesPage -->
+
+    <!-- @COMPONENT: AboutPage -->
+    <section id="about" class="page-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <!-- Hero Section -->
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold mb-6">About Study Storm</h1>
+                <p class="text-xl text-study-muted max-w-3xl mx-auto">We're passionate about transforming the way students learn and succeed in their academic journey.</p>
+            </div>
+
+            <!-- Mission Section -->
+            <div class="bg-study-gray rounded-lg p-8 mb-12">
+                <h2 class="text-3xl font-bold mb-6 text-center">Our Mission</h2>
+                <p class="text-lg text-center max-w-4xl mx-auto">
+                    Study Storm was born from the belief that every student deserves access to powerful, intuitive learning tools. 
+                    We combine cutting-edge technology with proven educational methodologies to create an ecosystem where students 
+                    can organize their thoughts, retain knowledge effectively, and achieve their academic goals.
+                </p>
+            </div>
+
+            <!-- Team Section -->
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-center mb-12">Meet Our Team</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="bg-study-gray p-6 rounded-lg text-center hover:bg-opacity-80 transition-all" data-mock="true">
+                        <!-- Profile image placeholder with student studying -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Alex Johnson - CEO & Founder" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-xl font-semibold mb-2">Alex Johnson</h3>
+                        <p class="text-study-yellow font-semibold mb-2">CEO & Founder</p>
+                        <p class="text-study-muted text-sm">Former Stanford CS student who struggled with traditional study methods and decided to build something better.</p>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div class="bg-study-gray p-6 rounded-lg text-center hover:bg-opacity-80 transition-all" data-mock="true">
+                        <!-- Profile image of a woman working on laptop -->
+                        <img src="https://pixabay.com/get/gabdabd4dc0837d34dfa63be5ed4a7940857bd63945956739f69ab71e199493128e15c12ec6a30b7d20f066c3f8c164d6f70caff6431a5dabf42ae0dd3809aec1_1280.jpg" alt="Sarah Chen - CTO" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-xl font-semibold mb-2">Sarah Chen</h3>
+                        <p class="text-study-yellow font-semibold mb-2">CTO</p>
+                        <p class="text-study-muted text-sm">MIT graduate with expertise in educational technology and machine learning algorithms.</p>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div class="bg-study-gray p-6 rounded-lg text-center hover:bg-opacity-80 transition-all" data-mock="true">
+                        <!-- Profile image of a man in casual setting -->
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Mike Rodriguez - Head of Design" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-xl font-semibold mb-2">Mike Rodriguez</h3>
+                        <p class="text-study-yellow font-semibold mb-2">Head of Design</p>
+                        <p class="text-study-muted text-sm">UX designer passionate about creating intuitive interfaces that make learning enjoyable and accessible.</p>
+                    </div>
+
+                    <!-- Team Member 4 -->
+                    <div class="bg-study-gray p-6 rounded-lg text-center hover:bg-opacity-80 transition-all" data-mock="true">
+                        <!-- Profile image of a woman in professional setting -->
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Dr. Emily Watson - Education Specialist" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-xl font-semibold mb-2">Dr. Emily Watson</h3>
+                        <p class="text-study-yellow font-semibold mb-2">Education Specialist</p>
+                        <p class="text-study-muted text-sm">PhD in Educational Psychology with 15 years of experience in cognitive learning research.</p>
+                    </div>
+
+                    <!-- Team Member 5 -->
+                    <div class="bg-study-gray p-6 rounded-lg text-center hover:bg-opacity-80 transition-all" data-mock="true">
+                        <!-- Profile image of a young man -->
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="James Kim - Lead Developer" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-xl font-semibold mb-2">James Kim</h3>
+                        <p class="text-study-yellow font-semibold mb-2">Lead Developer</p>
+                        <p class="text-study-muted text-sm">Full-stack engineer specializing in React and scalable web applications for educational platforms.</p>
+                    </div>
+
+                    <!-- Team Member 6 -->
+                    <div class="bg-study-gray p-6 rounded-lg text-center hover:bg-opacity-80 transition-all" data-mock="true">
+                        <!-- Profile image of a woman smiling -->
+                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Lisa Thompson - Community Manager" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-xl font-semibold mb-2">Lisa Thompson</h3>
+                        <p class="text-study-yellow font-semibold mb-2">Community Manager</p>
+                        <p class="text-study-muted text-sm">Dedicated to building and supporting our growing community of students and educators worldwide.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-study-gray rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-center mb-8">Get In Touch</h2>
+                <div class="max-w-2xl mx-auto">
+                    <form class="space-y-6" data-implementation="Non-functional form for display purposes">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">First Name</label>
+                                <input type="text" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Enter your first name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Last Name</label>
+                                <input type="text" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Enter your last name">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Email</label>
+                            <input type="email" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Subject</label>
+                            <select class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors">
+                                <option>General Inquiry</option>
+                                <option>Feature Request</option>
+                                <option>Bug Report</option>
+                                <option>Partnership</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Message</label>
+                            <textarea rows="5" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="bg-study-yellow text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-all transform hover:scale-105">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutPage -->
+
+    <!-- @COMPONENT: 404ErrorPage -->
+    <section id="error" class="page-section hidden">
+        <div class="container mx-auto px-4 py-20 text-center">
+            <div class="max-w-2xl mx-auto">
+                <div class="mb-8">
+                    <i class="fas fa-graduation-cap text-study-yellow text-8xl mb-6"></i>
+                    <h1 class="text-6xl font-bold mb-4">404</h1>
+                    <h2 class="text-3xl font-semibold mb-6">Oops! This page skipped class!</h2>
+                    <p class="text-xl text-study-muted mb-8">
+                        Looks like this page didn't do its homework and got lost. 
+                        Don't worry, even the best students sometimes take wrong turns!
+                    </p>
+                </div>
+                
+                <div class="bg-study-gray rounded-lg p-8 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">What you can do:</h3>
+                    <div class="grid md:grid-cols-2 gap-4 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-home text-study-yellow mr-3"></i>
+                            <span>Go back to homepage</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-search text-study-yellow mr-3"></i>
+                            <span>Search for what you need</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-book text-study-yellow mr-3"></i>
+                            <span>Browse our study tools</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-question-circle text-study-yellow mr-3"></i>
+                            <span>Contact our support team</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <button class="bg-study-yellow text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-400 transition-all transform hover:scale-105" onclick="showPage('home')">
+                        <i class="fas fa-home mr-2"></i>Back to Home
+                    </button>
+                    <div>
+                        <button class="bg-study-gray border border-study-muted text-white px-6 py-3 rounded-lg hover:bg-study-muted transition-all mr-4" onclick="showPage('about')">
+                            Contact Support
+                        </button>
+                        <button class="bg-study-gray border border-study-muted text-white px-6 py-3 rounded-lg hover:bg-study-muted transition-all" onclick="window.history.back()">
+                            Go Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: 404ErrorPage -->
+
+    <!-- @COMPONENT: AuthModals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-study-gray rounded-lg p-8 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold">Welcome Back</h2>
+                <button onclick="hideLoginModal()" class="text-study-muted hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form class="space-y-6" data-implementation="Non-functional form for display purposes">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email</label>
+                    <input type="email" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Enter your email">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Password</label>
+                    <input type="password" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Enter your password">
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2 text-study-yellow">
+                        <span class="text-sm">Remember me</span>
+                    </label>
+                    <button type="button" class="text-study-yellow text-sm hover:underline" onclick="showForgotPasswordModal()">
+                        Forgot password?
+                    </button>
+                </div>
+                <button type="submit" class="w-full bg-study-yellow text-black py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-all">
+                    Sign In
+                </button>
+                <div class="text-center">
+                    <span class="text-study-muted">Don't have an account? </span>
+                    <button type="button" class="text-study-yellow hover:underline" onclick="showSignupModal()">
+                        Sign up here
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-study-gray rounded-lg p-8 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold">Join Study Storm</h2>
+                <button onclick="hideSignupModal()" class="text-study-muted hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form class="space-y-6" data-implementation="Non-functional form for display purposes">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">First Name</label>
+                        <input type="text" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="First name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Last Name</label>
+                        <input type="text" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Last name">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email</label>
+                    <input type="email" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Enter your email">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Password</label>
+                    <input type="password" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Create a password">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Confirm Password</label>
+                    <input type="password" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Confirm your password">
+                </div>
+                <div>
+                    <label class="flex items-start">
+                        <input type="checkbox" class="mr-2 mt-1 text-study-yellow">
+                        <span class="text-sm">I agree to the <a href="#" class="text-study-yellow hover:underline">Terms of Service</a> and <a href="#" class="text-study-yellow hover:underline">Privacy Policy</a></span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full bg-study-yellow text-black py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-all">
+                    Create Account
+                </button>
+                <div class="text-center">
+                    <span class="text-study-muted">Already have an account? </span>
+                    <button type="button" class="text-study-yellow hover:underline" onclick="showLoginModal()">
+                        Sign in here
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-study-gray rounded-lg p-8 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold">Reset Password</h2>
+                <button onclick="hideForgotPasswordModal()" class="text-study-muted hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="text-center mb-6">
+                <i class="fas fa-key text-study-yellow text-4xl mb-4"></i>
+                <p class="text-study-muted">Enter your email address and we'll send you instructions to reset your password.</p>
+            </div>
+            <form class="space-y-6" data-implementation="Non-functional form for display purposes">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email</label>
+                    <input type="email" class="w-full bg-study-dark border border-study-muted rounded-lg px-4 py-3 focus:border-study-yellow focus:outline-none transition-colors" placeholder="Enter your email">
+                </div>
+                <button type="submit" class="w-full bg-study-yellow text-black py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-all">
+                    Send Reset Instructions
+                </button>
+                <div class="text-center">
+                    <button type="button" class="text-study-yellow hover:underline" onclick="showLoginModal()">
+                        Back to Sign In
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AuthModals -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-study-gray border-t border-study-muted py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-bolt text-study-yellow text-2xl"></i>
+                        <span class="text-xl font-bold">Study Storm</span>
+                    </div>
+                    <p class="text-study-muted mb-4">Your ultimate exam preparation companion. Study smarter, not harder.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-study-muted hover:text-study-yellow transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-study-muted hover:text-study-yellow transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-study-muted hover:text-study-yellow transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-study-muted hover:text-study-yellow transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Features</h3>
+                    <ul class="space-y-2 text-study-muted">
+                        <li><a href="#mindmap" class="hover:text-study-yellow transition-colors">Mind Mapping</a></li>
+                        <li><a href="#flashcards" class="hover:text-study-yellow transition-colors">Flashcards</a></li>
+                        <li><a href="#notes" class="hover:text-study-yellow transition-colors">Quick Notes</a></li>
+                        <li><a href="#quizzes" class="hover:text-study-yellow transition-colors">Quizzes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2 text-study-muted">
+                        <li><a href="#about" class="hover:text-study-yellow transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-study-yellow transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-study-yellow transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-study-yellow transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-study-muted">
+                        <li><a href="#" class="hover:text-study-yellow transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-study-yellow transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-study-yellow transition-colors">Terms of Service</a></li>
+                        <li><a href="#about" class="hover:text-study-yellow transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-study-muted mt-8 pt-8 text-center">
+                <p class="text-study-muted">&copy; 2024 Study Storm. All rights reserved. Built with ❤️ for students everywhere.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+            
+            // Update navigation highlighting
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-study-yellow');
+                link.classList.add('text-white');
+            });
+            
+            // Highlight current page link
+            const currentLink = document.querySelector(`a[href="#${pageId}"]`);
+            if (currentLink) {
+                currentLink.classList.remove('text-white');
+                currentLink.classList.add('text-study-yellow');
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Modal functions
+        function showLoginModal() {
+            hideAllModals();
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function showSignupModal() {
+            hideAllModals();
+            document.getElementById('signupModal').classList.remove('hidden');
+        }
+
+        function hideSignupModal() {
+            document.getElementById('signupModal').classList.add('hidden');
+        }
+
+        function showForgotPasswordModal() {
+            hideAllModals();
+            document.getElementById('forgotPasswordModal').classList.remove('hidden');
+        }
+
+        function hideForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.add('hidden');
+        }
+
+        function hideAllModals() {
+            document.querySelectorAll('[id$="Modal"]').forEach(modal => {
+                modal.classList.add('hidden');
+            });
+        }
+
+        // Flashcard flip function
+        function flipCard() {
+            const card = document.querySelector('.card-flip');
+            card.classList.toggle('flipped');
+        }
+
+        // Create new note function
+        function createNewNote() {
+            // TODO: Implement note creation logic
+            alert('Create new note functionality would be implemented here');
+        }
+
+        // Show create flashcard modal
+        function showCreateFlashcardModal() {
+            // TODO: Implement flashcard creation modal
+            alert('Create flashcard modal would be implemented here');
+        }
+
+        // Scroll to features section
+        function scrollToFeatures() {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle navigation clicks
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle navigation link clicks
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('href').substring(1);
+                    if (pageId && document.getElementById(pageId)) {
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // Close modals when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('fixed') && e.target.classList.contains('inset-0')) {
+                    hideAllModals();
+                }
+            });
+
+            // Handle escape key to close modals
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideAllModals();
+                }
+            });
+
+            // Show home page by default
+            showPage('home');
+        });
+
+        // TODO: Implement business logic for:
+        // - User authentication and session management
+        // - Mind mapping drag and drop functionality
+        // - Flashcard progress tracking and spaced repetition
+        // - Note synchronization and cloud storage
+        // - Quiz scoring and analytics
+        // - Real-time collaboration features
+        // - Export functionality for all study materials
+    </script>
+</body>
+</html>
